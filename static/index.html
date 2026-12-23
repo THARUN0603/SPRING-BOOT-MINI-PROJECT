@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FoodieHub | Big Flavours. Bigger Cravings.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="hero" id="hero">
+    <nav>
+      <div class="logo">FOODIEHUB<i>.</i></div>
+      <ul class="links">
+        <li><a class="on" href="#hero">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+      <div class="nr">
+        <a class="cart" href="#cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+          stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg>
+          <b id="cc">0</b>
+        </a>
+        <a class="order" href="order.html">Order Now</a>
+      </div>
+    </nav>
+
+    <div class="ghost" id="ghost"></div>
+    <div class="bits" id="bits"></div>
+    <div class="par" id="par"></div>
+
+    <div class="copy" id="copy">
+      <div class="tag">Big Flavours. Bigger Cravings.</div>
+      <span class="badge" id="badge"></span>
+      <h1 id="h1"></h1>
+      <p id="desc"></p>
+    </div>
+
+    <div class="buy" id="buy">
+      <small>Starting at</small>
+      <div class="price" id="price"></div>
+      <button class="add" id="add"><span>+</span> Add to cart</button>
+    </div>
+
+    <div class="count">
+      <strong id="num">01</strong><em>/05</em>
+      <div class="bar"><i id="prog"></i></div>
+      <button class="circ" id="pause" aria-label="Pause"></button>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+
+    <div class="arrows">
+      <button class="circ" id="prev" aria-label="Previous">
+        <svg viewBox="0 0 16 16"><path d="M10.5 2L4.5 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" 
+          stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="circ" id="next" aria-label="Next">
+        <svg viewBox="0 0 16 16"><path d="M5.5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" 
+          stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <main class="menu" id="menu">
+    <div class="menu-intro">
+      <h2>Discover Our <span>Delicious Menu</span></h2>
+      <p>Fresh ingredients, amazing taste and unforgettable food.</p>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Search pizza, burger, chicken..." aria-label="Search food">
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="active" data-category="All">All Items</button>
+      <button data-category="Pizza">🍕 Pizza</button>
+      <button data-category="Burger">🍔 Burger</button>
+      <button data-category="Milkshake">🥤 Milkshakes</button>
+      <button data-category="Chicken">🍗 Chicken</button>
+      <button data-category="Fries">🍟 Fries</button>
+      <button data-category="Mojito">🍹 Mojitos</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </main>
+
+  <section class="combos" id="combos">
+    <div class="menu-intro">
+      <h2>Value <span>Combos</span></h2>
+      <p>Pick a combo and save more than buying items separately.</p>
+    </div>
+    <div class="combo-grid" id="combo-grid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="menu-intro">
+      <h2>About <span>Us</span></h2>
+      <p>Big flavours, bigger cravings. Get to know FoodieHub.</p>
+    </div>
+
+    <div class="about-story">
+      <div class="about-text">
+        <h3>Our Story</h3>
+        <p>FoodieHub started with one simple idea: great fast food should taste fresh, look amazing and arrive hot. 
+          From juicy burgers and wood-fired pizzas to crispy chicken, golden fries and cool drinks, 
+          every item on our menu is made to satisfy a real craving.</p>
+        <p>We keep our menu simple, our prices fair and our portions generous, so every order feels like a treat.</p>
+      </div>
+      <div class="about-stats">
+        <div><strong id="stat-dishes">0</strong><span>Menu Items</span></div>
+        <div><strong id="stat-combos">0</strong><span>Value Combos</span></div>
+        <div><strong id="stat-cats">0</strong><span>Categories</span></div>
+      </div>
+    </div>
+
+    <h3 class="about-title">Why Choose Us</h3>
+    <div class="about-grid">
+      <div class="about-card"><span>🥬</span><h4>Fresh Ingredients</h4><p>Fresh vegetables, quality chicken and real cheese in every recipe.</p></div>
+      <div class="about-card"><span>🔥</span><h4>Hot &amp; Crispy</h4><p>Cooked to order, so your food reaches you hot and crispy.</p></div>
+      <div class="about-card"><span>💰</span><h4>Value Combos</h4><p>Combos that cost less than buying each item separately.</p></div>
+      <div class="about-card"><span>😋</span><h4>Something for Everyone</h4><p>Veg and non-veg choices, from snacks to shakes and mojitos.</p></div>
+    </div>
+
+    <h3 class="about-title">Visit &amp; Contact</h3>
+    <div class="about-grid about-info">
+      <div class="about-card"><span>🕒</span><h4>Opening Hours</h4><p>Every day<br>10:00 AM – 11:00 PM</p></div>
+      <div class="about-card"><span>🛒</span><h4>Order Online</h4><p>Add items to your cart from the menu or combos above.</p></div>
+      <div class="about-card"><span>📞</span><h4>Get in Touch</h4><p>Our name, address and mobile number are just below.</p></div>
+    </div>
+
+    <div class="contact-box">
+      <h3>Contact Us</h3>
+      <p class="contact-name">👤 THARUN S</p>
+      <p>📍 SAMINATHAPURAM, NEW-BUS STAND BACK SIDE, SALEM, TAMILNADU - 636009</p>
+      <p>📞 <a href="tel:+91XXXXXXXXXX">+91 63745 81756</a></p>
+    </div>
+  </section>
+
+  <section class="cart-summary" id="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items"></div>
+    <p>Total: ₹<strong id="cart-total">0</strong></p>
+    <button id="clear">Clear Cart</button>
+    <a class="checkout-link" href="order.html">Proceed to Order &rarr;</a>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>FoodieHub</span> | All Rights Reserved</p>
+    <p>Created by <span>THARUN S</span> | 📞 <a href="tel:+91XXXXXXXXXX">+91 63745 81756</a></p>
+    <p>Made with ❤️ for Food Lovers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

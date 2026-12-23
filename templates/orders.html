@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodieHub | All Orders</title>
+  <style>
+    *{
+		box-sizing:border-box
+	}
+    body{
+		margin:0;
+		font-family:Arial,sans-serif;
+		background:#111;
+		color:#fff;
+		padding:30px 5%
+	}
+    h1 span{
+		color:#e50914
+	}
+    .msg{
+		background:#1f6f3a;
+		padding:12px 16px;
+		border-radius:8px;
+		margin:15px 0
+	}
+    .wrap{
+		overflow-x:auto
+	}
+    table{
+		width:100%;
+		border-collapse:collapse;
+		background:#1d1d1d;
+		border-radius:10px;
+		overflow:hidden
+	}
+    th,td{
+		padding:12px;
+		text-align:left;
+		border-bottom:1px solid #333;
+		font-size:14px;
+		vertical-align:top
+	}
+    th{
+		background:#e50914
+	}
+    button{
+		background:#e50914;
+		color:#fff;
+		border:0;
+		padding:7px 12px;
+		border-radius:6px;
+		cursor:pointer
+	}
+    a{
+		color:#ffd35c
+	}
+    .empty{
+		padding:20px;
+		color:#bbb
+	}
+  </style>
+</head>
+<body>
+  <h1>Foodie<span>Hub</span> Orders</h1>
+  <div class="msg" th:if="${message}" th:text="${message}"></div>
+  <p><a th:href="@{/order}">+ New order</a></p>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Phone</th><th>Address</th>
+          <th>Items</th><th>Total (₹)</th><th>Status</th><th>Time</th><th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="o : ${orders}">
+          <td th:text="${o.id}"></td>
+          <td th:text="${o.CustomerName}"></td>
+          <td th:text="${o.Phone}"></td>
+          <td th:text="${o.Address}"></td>
+          <td th:text="${o.Items}"></td>
+          <td th:text="${o.TotalAmount}"></td>
+          <td th:text="${o.Status}"></td>
+          <td th:text="${#temporals.format(o.CreatedAt, 'dd-MM-yyyy HH:mm')}"></td>
+          <td>
+            <form th:action="@{/orders/{id}/delete(id=${o.id})}" method="post">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty" th:if="${#lists.isEmpty(orders)}">No orders yet.</p>
+  </div>
+</body>
+</html>

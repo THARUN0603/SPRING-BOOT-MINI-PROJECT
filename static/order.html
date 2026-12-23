@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodieHub | Place Your Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Poppins,Arial,sans-serif;background:#111;color:#fff;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .top{display:flex;justify-content:space-between;align-items:center;padding:22px 6%;border-bottom:1px solid #2a2a2a}
+    .logo{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.02em}
+    .logo span{color:#ffd35c}
+    .back{color:#ffd35c;font-weight:600;font-size:15px}
+    main{max-width:1050px;margin:0 auto;padding:35px 6% 60px}
+    h1{font-family:Anton,Impact,sans-serif;font-size:42px;font-weight:400;letter-spacing:.02em;margin-bottom:25px}
+    h1 span{color:#e50914}
+    .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:start}
+    .box{background:#1d1d1d;border:1px solid #333;border-radius:15px;padding:26px}
+    .box h2{font-size:20px;margin-bottom:18px}
+    .line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed #333}
+    .line .name{flex:1;font-weight:500}
+    .line .name small{display:block;color:#aaa;font-weight:400;font-size:13px}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:28px;height:28px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font-size:16px;cursor:pointer;line-height:1}
+    .qty button:hover{border-color:#e50914}
+    .line .amt{min-width:70px;text-align:right;font-weight:600}
+    .remove{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:18px}
+    .total{display:flex;justify-content:space-between;font-size:20px;margin-top:18px}
+    .total strong{color:#ff4545}
+    label{display:block;margin:14px 0 6px;font-size:14px;color:#ccc}
+    input{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#111;color:#fff;font-size:15px;font-family:inherit}
+    input:focus{outline:none;border-color:#e50914}
+    .primary{margin-top:22px;width:100%;background:#e50914;color:#fff;border:0;padding:14px;border-radius:8px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+    .primary:hover{background:#ff303a}
+    .primary:disabled{background:#555;cursor:not-allowed}
+    #msg{min-height:22px;margin-top:14px;font-weight:600;font-size:14px}
+    #msg.bad{color:#ff6b6b}
+    .empty{color:#bbb;padding:10px 0}
+    .empty a{color:#ffd35c;font-weight:600}
+    .success{max-width:560px;margin:30px auto;text-align:center;background:#1d1d1d;border:1px solid #2e7d46;border-radius:15px;padding:40px 28px}
+    .success .tick{width:70px;height:70px;border-radius:50%;background:#1f6f3a;display:grid;place-items:center;font-size:36px;margin:0 auto 18px}
+    .success h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;margin-bottom:8px}
+    .success p{color:#ccc;margin:6px 0}
+    .success .sum{margin:20px 0;padding:14px;background:#111;border-radius:10px;text-align:left;font-size:14px;color:#ddd}
+    .success .home{display:inline-block;margin-top:12px;background:#ffd35c;color:#3a1c10;padding:13px 30px;border-radius:30px;font-weight:700}
+    @media (max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">FOODIEHUB<span>.</span></a>
+    <a class="back" href="index.html#menu">&larr; Back to menu</a>
+  </header>
+
+  <main id="page">
+    <h1>Confirm Your <span>Order</span></h1>
+    <div class="grid">
+      <section class="box">
+        <h2>Your items</h2>
+        <div id="lines"></div>
+        <div class="total"><span>Total</span><strong>₹<span id="total">0</span></strong></div>
+      </section>
+
+      <section class="box">
+        <h2>Delivery details</h2>
+        <label for="cust-name">Name</label>
+        <input id="cust-name" type="text" placeholder="Your name">
+        <label for="cust-phone">Phone (10 digits)</label>
+        <input id="cust-phone" type="text" inputmode="numeric" maxlength="10" placeholder="9876543210">
+        <label for="cust-address">Delivery address</label>
+        <input id="cust-address" type="text" placeholder="House no, street, city">
+        <button class="primary" id="place">Place Order</button>
+        <p id="msg"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = (location.protocol === 'file:' || location.port === '5500') ? 'http://localhost:4004/api/orders' : '/api/orders';
+    const CART_KEY = 'foodiehub_cart';
+    const BILL_KEY = 'foodiehub_last_bill';
+    const $ = id => document.getElementById(id);
+
+    let lines = [];
+    try { lines = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { lines = []; }
+    lines = lines.filter(l => l && l.qty > 0);
+
+    function save() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(lines)); } catch (e) {}
+    }
+
+    function render() {
+      const box = $('lines');
+      box.innerHTML = '';
+      let total = 0;
+
+      if (!lines.length) {
+        box.innerHTML = '<p class="empty">Your cart is empty. <a href="index.html#menu">Choose some food</a></p>';
+        $('place').disabled = true;
+      } else {
+        $('place').disabled = false;
+      }
+
+      lines.forEach((l, i) => {
+        total += l.price * l.qty;
+        const row = document.createElement('div');
+        row.className = 'line';
+
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = l.name;
+        const small = document.createElement('small');
+        small.textContent = '₹' + l.price + ' each';
+        name.appendChild(small);
+
+        const qty = document.createElement('div');
+        qty.className = 'qty';
+        const minus = document.createElement('button');
+        minus.textContent = '−';
+        minus.onclick = () => change(i, -1);
+        const count = document.createElement('span');
+        count.textContent = l.qty;
+        const plus = document.createElement('button');
+        plus.textContent = '+';
+        plus.onclick = () => change(i, 1);
+        qty.append(minus, count, plus);
+
+        const amt = document.createElement('div');
+        amt.className = 'amt';
+        amt.textContent = '₹' + (l.price * l.qty);
+
+        const remove = document.createElement('button');
+        remove.className = 'remove';
+        remove.textContent = '✕';
+        remove.setAttribute('aria-label', 'Remove ' + l.name);
+        remove.onclick = () => { lines.splice(i, 1); save(); render(); };
+
+        row.append(name, qty, amt, remove);
+        box.appendChild(row);
+      });
+
+      $('total').textContent = total;
+    }
+
+    function change(i, step) {
+      lines[i].qty += step;
+      if (lines[i].qty < 1) lines.splice(i, 1);
+      save();
+      render();
+    }
+
+    function showMessage(text) {
+      const m = $('msg');
+      m.className = 'bad';
+      m.textContent = text;
+    }
+
+    $('place').onclick = async () => {
+      if (!lines.length) { showMessage('Your cart is empty.'); return; }
+
+      const total = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
+      const itemsText = lines.map(l => l.qty + ' x ' + l.name).join(', ');
+      const order = {
+        customerName: $('cust-name').value.trim(),
+        phone: $('cust-phone').value.trim(),
+        address: $('cust-address').value.trim(),
+        items: itemsText,
+        totalAmount: total
+      };
+
+      $('place').disabled = true;
+      $('place').textContent = 'Placing order...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          try {
+            localStorage.setItem(BILL_KEY, JSON.stringify({
+              id: data.id,
+              createdAt: data.createdAt,
+              customerName: order.customerName,
+              phone: order.phone,
+              address: order.address,
+              total: total,
+              lines: lines.map(l => ({ name: l.name, price: l.price, qty: l.qty }))
+            }));
+            localStorage.removeItem(CART_KEY);
+          } catch (e) {}
+          location.href = 'bill.html?id=' + data.id;   // final bill opens on a separate page
+          return;
+        }
+        showMessage(data.details ? Object.values(data.details).join(' | ') : 'Order failed. Please try again.');
+      } catch (err) {
+        showMessage('Cannot reach the server. Start the Spring Boot app first.');
+      }
+      $('place').disabled = false;
+      $('place').textContent = 'Place Order';
+    };
+
+    render();
+  </script>
+</body>
+</html>
